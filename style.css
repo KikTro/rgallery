@@ -1,0 +1,444 @@
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #1c1c1c;
+  --accent: #1844b0;
+  --shadow-ink: #2a2a2a;
+  --muted: #5c5c5c;
+  --media-border: #e5e5e5;
+  --placeholder: #f5f5f5;
+  --font-serif: "Times New Roman", "EB Garamond", Georgia, serif;
+  --font-mono: "Courier Prime", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  scrollbar-gutter: stable;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.page {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px) clamp(36px, 6vh, 64px);
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(28px, 4.5vh, 48px) 0 14px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: clamp(32px, 5vh, 52px);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.wordmark__mark {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--accent);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.main {
+  flex: 1;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+@media (min-width: 680px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 42px;
+    row-gap: 50px;
+  }
+}
+
+@media (min-width: 1060px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
+    row-gap: 58px;
+  }
+}
+
+.gallery__item {
+  min-width: 0;
+}
+
+.polaroid-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.polaroid-trigger:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 8px;
+}
+
+.polaroid {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  padding: 12px 12px 0;
+  box-shadow: 5px 5px 0px var(--shadow-ink);
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+@media (min-width: 680px) {
+  .polaroid {
+    padding: 14px 14px 0;
+  }
+}
+
+@media (hover: hover) {
+  .polaroid-trigger:hover .polaroid {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px var(--accent);
+  }
+}
+
+.polaroid-trigger:focus-visible .polaroid {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px var(--accent);
+}
+
+.polaroid__media {
+  position: relative;
+  width: 100%;
+  background: var(--placeholder);
+  border: 1px solid var(--media-border);
+}
+
+.polaroid__media:not(.is-loaded) {
+  aspect-ratio: 4 / 3;
+}
+
+.polaroid__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-orientation: from-image;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.polaroid__img.is-loaded {
+  opacity: 1;
+}
+
+.polaroid__chin {
+  width: 0;
+  min-width: 100%;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 680px) {
+  .polaroid__chin {
+    height: 48px;
+  }
+}
+
+.empty {
+  margin: clamp(48px, 14vh, 140px) 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.empty__message {
+  margin: 0;
+}
+
+.empty code {
+  font-family: inherit;
+  color: var(--ink);
+}
+
+.empty__action {
+  margin-top: 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 3px 3px 0px var(--shadow-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.empty__action:hover,
+.empty__action:focus-visible {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--accent);
+  outline: none;
+}
+
+.footer {
+  margin-top: clamp(64px, 10vh, 112px);
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+}
+
+.footer__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Lightbox */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: clamp(16px, 3vw, 32px);
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.lightbox__index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  user-select: none;
+}
+
+.lightbox__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lightbox__close {
+  justify-content: flex-end;
+  padding-right: 0;
+}
+
+.lightbox__btn:hover {
+  color: var(--accent);
+}
+
+.lightbox__btn:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+  color: var(--accent);
+}
+
+.lightbox__btn[hidden] {
+  display: none;
+}
+
+.lightbox__stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  gap: 16px 24px;
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  padding-top: 16px;
+}
+
+.polaroid--lightbox {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 12px 0;
+  box-shadow: 5px 5px 0px var(--shadow-ink);
+}
+
+.lightbox__nav--prev {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+}
+
+.lightbox__nav--next {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+}
+
+.polaroid--lightbox .polaroid__media {
+  width: auto;
+}
+
+.polaroid--lightbox .polaroid__img {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 68px);
+  max-height: calc(100dvh - 248px);
+  object-fit: contain;
+}
+
+.polaroid--lightbox .polaroid__chin {
+  height: 44px;
+}
+
+@media (min-width: 680px) {
+  .lightbox__stage {
+    grid-template-columns: 64px minmax(0, 1fr) 64px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 12px;
+  }
+
+  .polaroid--lightbox {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 16px 16px 0;
+  }
+
+  .lightbox__nav--prev {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    padding-left: 0;
+  }
+
+  .lightbox__nav--next {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    padding-right: 0;
+  }
+
+  .polaroid--lightbox .polaroid__img {
+    max-width: min(900px, calc(100vw - 248px));
+    max-height: calc(100dvh - 232px);
+  }
+
+  .polaroid--lightbox .polaroid__chin {
+    height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid,
+  .polaroid__img,
+  .lightbox,
+  .lightbox__btn,
+  .empty__action {
+    transition: none;
+  }
+}
